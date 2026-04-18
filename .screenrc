@@ -32,10 +32,10 @@ bindkey "^B|" eval "split -v" focus screen
 
 # ─── focus ────────────────────────────────────────────────
 # move focus between regions with arrow keys (like tmux Ctrl+b Arrow)
-bind ^[[A focus up
-bind ^[[B focus down
-bind ^[[C focus right
-bind ^[[D focus left
+bindkey "\002^[[A" focus up
+bindkey "\002^[[B" focus down
+bindkey "\002^[[C" focus right
+bindkey "\002^[[D" focus left
 
 # ─── resize ───────────────────────────────────────────────
 # resize active region by 5 lines (Ctrl+b + / Ctrl+b -)
