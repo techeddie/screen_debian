@@ -70,6 +70,6 @@ bind r source ~/.screenrc
 
 # ─── startup windows ──────────────────────────────────────
 # open 3 unnamed windows on start (shown as 0, 1, 2 in statusbar)
-screen -t "" 0
-screen -t "" 1
-screen -t "" 2
+# screen -t "" 0
+# screen -t "" 1
+# screen -t "" 2
