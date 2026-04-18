@@ -1,0 +1,75 @@
+# ~/.screenrc
+# tmux-like keybindings and clean setup for GNU Screen
+# https://github.com/techeddie/screen_debian
+
+# ─── general ──────────────────────────────────────────────
+# change escape key from Ctrl+a to Ctrl+b (like tmux)
+escape ^Bb
+
+# increase key sequence timeout (default is 300ms)
+maptimeout 500
+
+# disable startup message
+startup_message off
+
+# larger scrollback buffer
+defscrollback 10000
+
+# force 256 color support
+term xterm-256color
+
+# ─── shell ────────────────────────────────────────────────
+# disable automatic window titles (prevent shell from overriding)
+shelltitle ""
+defshell -bash
+
+# ─── splits ───────────────────────────────────────────────
+# split horizontally and open shell (like tmux Ctrl+b %)
+bindkey "^B%" eval "split" focus screen
+
+# split vertically and open shell (like tmux Ctrl+b |)
+bindkey "^B|" eval "split -v" focus screen
+
+# ─── focus ────────────────────────────────────────────────
+# move focus between regions with arrow keys (like tmux Ctrl+b Arrow)
+bind ^[[A focus up
+bind ^[[B focus down
+bind ^[[C focus right
+bind ^[[D focus left
+
+# ─── resize ───────────────────────────────────────────────
+# resize active region by 5 lines (Ctrl+b + / Ctrl+b -)
+bind + resize +5
+bind - resize -5
+
+# ─── windows ──────────────────────────────────────────────
+# new window (like tmux Ctrl+b c)
+bind c screen
+
+# close current region/split (like tmux Ctrl+b x)
+bind x remove
+
+# kill current window (Ctrl+b k)
+bind k kill
+
+# next / previous window (like tmux Ctrl+b n / p)
+bind n next
+bind p prev
+
+# ─── appearance ───────────────────────────────────────────
+# disable per-window caption bar (use single hardstatus line only)
+caption none
+
+# statusbar: [ hostname ][ inactive  [active]  inactive ][ date  time ]
+hardstatus alwayslastline
+hardstatus string '%{= kG}[ %{G}%H %{g}][ %{= kw}%?%-w%?%{r}[%{W}%n%{r}]%{w}%?%+w%?%?%= %{g}][%{B} %d.%m.%Y %{W}%c %{g}]'
+
+# ─── config reload ────────────────────────────────────────
+# reload this config without restarting (Ctrl+b r)
+bind r source ~/.screenrc
+
+# ─── startup windows ──────────────────────────────────────
+# open 3 unnamed windows on start (shown as 0, 1, 2 in statusbar)
+screen -t "" 0
+screen -t "" 1
+screen -t "" 2
